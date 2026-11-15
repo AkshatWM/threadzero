@@ -26,13 +26,18 @@ $host    = 'localhost';
 $dbname  = 'threadzero';
 $db_user = 'root';
 $db_pass = '';
+$charset = 'utf8mb4';
 
 try {
     // Connect to MySQL using PDO with prepared statements enabled
-    $pdo = new PDO("mysql:host=$host;dbname=$dbname;charset=utf8mb4", $db_user, $db_pass, [
+    $dsn = "mysql:host=$host;dbname=$dbname;charset=$charset";
+    $options = [
         PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
-    ]);
+    ];
+
+    $pdo = new PDO($dsn, $db_user, $db_pass, $options);
+    
 } catch (PDOException $e) {
     // Log the real error for the developer, but never expose it to the browser
     error_log('ThreadZero database connection failed: ' . $e->getMessage());

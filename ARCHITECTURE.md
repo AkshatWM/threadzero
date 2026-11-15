@@ -1,14 +1,13 @@
 # ThreadZero — System Architecture & Developer Guide (`ARCHITECTURE.md`)
 
 > **How to use this document:**
-> - **For Teammates:** Read Sections 1–5 to understand how the project works, how the folders are organized, and what you need to prepare for our lab viva.
-> - **For AI Coding Assistants (ChatGPT / Claude / Gemini / Cursor / Copilot):** If you are using AI to write or edit a file, attach or paste this entire document and use the prompt template in **Section 7**.
+> Read Sections 1–6 to understand how the project works, how the folders are organized, and what you need to prepare for our lab viva.
 
 ---
 
-## 1. Coding Rules (For Developers & AI Agents)
+## 1. Coding Rules (For Developers)
 
-Whether a human teammate or an AI agent writes code for this repository, it **MUST** follow these strict simplicity rules so everyone can defend and modify the code live during our lab evaluation:
+Every teammate writing code for this repository **MUST** follow these strict simplicity rules so we can all defend and modify the code live during our lab evaluation:
 
 1. **Keep Code Live-Modification Friendly (Viva Safe):**
    - During the lab evaluation, the examiner may ask any team member to **modify the code on the spot** (e.g., adding a new input field, changing a SQL filter, adding a table column, or altering a character limit).
@@ -59,7 +58,7 @@ When extending a page:
 
 ## 3. Official 5-Table Database Schema (`sql/schema.sql`)
 
-All team members and AI tools must strictly use this 5-table schema:
+All team members must strictly use this 5-table schema:
 
 ```sql
 CREATE DATABASE IF NOT EXISTS threadzero
@@ -514,11 +513,3 @@ flowchart TB
 
 * **Know how to explain:** Primary vs. Foreign Keys across the 5 tables (see the ER diagram in §3.3), the self-referencing Foreign Key in `posts` (`parent_id` pointing to `posts.id`), how `ON DELETE CASCADE` cleans up replies, bookmarks and notifications automatically, why `notifications.actor_id` uses `ON DELETE SET NULL` while `recipient_id` uses `CASCADE`, why reports are a boolean flag (`posts.is_reported`) instead of a separate reports table, and `JOIN` queries between `posts` and `users`.
 * **Practice live changes:** Running `GROUP BY` queries in phpMyAdmin to count posts per user, or adding a `views` column to `posts`.
-
----
-
-## 7. Copy-Paste Prompt for Teammates Using AI
-
-When you want an AI assistant (ChatGPT, Claude, Gemini, Cursor) to write or modify your assigned file, copy this entire `ARCHITECTURE.md` file into the chat and add this prompt at the bottom:
-
-> "Act as a helpful developer following the `ARCHITECTURE.md` specification above. Write the complete, self-contained code for `[INSERT FILENAME, e.g., profile.php]`. Follow all rules in Section 1: use flat procedural PHP with PDO prepared statements, the existing classes from `assets/css/style.css` (no CSS framework), and clear comments above every SQL query (`SELECT`, `INSERT`, `UPDATE`, `DELETE`) so I can easily explain and modify the code during my college viva."
